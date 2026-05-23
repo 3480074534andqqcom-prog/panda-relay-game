@@ -634,6 +634,10 @@
     if (state === STATE.VICTORY) {
       var vidOverlay = document.getElementById("victoryOverlay");
       if (vidOverlay && vidOverlay.style.display === "flex") {
+        var vv2 = document.getElementById("victoryVideo");
+        if (vv2 && vv2.paused) {
+          vv2.play().catch(function() {});
+        }
         return;
       }
       // 检查返回按钮
@@ -669,6 +673,11 @@
       sweepSpeed = SWEEP_SPEED_BASE + consecutive * SWEEP_SPEED_INC;
       spawnParticles(cx, H * 0.78, '#00CC66', 30);
       playCatchSound(true);
+      // 预加载胜利视频
+      if (consecutive >= TARGET_CONSECUTIVE) {
+        var vv = document.getElementById('victoryVideo');
+        if (vv) { vv.load(); }
+      }
     } else if (weak) {
       resultType = 'weak';
       consecutive = 0;
@@ -763,15 +772,17 @@
             overlay.style.display = "flex";
             vid.muted = true;
             vid.currentTime = 0;
-            // 用户点击覆盖层才播放（需要用户手势）
-            overlay.onclick = function(e) {
-              if (vid.paused) {
-                vid.play().catch(function() {});
-              } else {
-                overlay.style.display = "none";
-                vid.pause();
-              }
-            };
+            vid.play().catch(function() {
+              // 自动播放失败时，点击可播放
+              overlay.onclick = function(e) {
+                if (vid.paused) {
+                  vid.play().catch(function() {});
+                } else {
+                  overlay.style.display = "none";
+                  vid.pause();
+                }
+              };
+            });
             vid.onended = function() { overlay.style.display = "none"; };
           }
           danceTimer = 0;
@@ -788,6 +799,10 @@
     if (state === STATE.VICTORY) {
       var vidOverlay = document.getElementById("victoryOverlay");
       if (vidOverlay && vidOverlay.style.display === "flex") {
+        var vv2 = document.getElementById("victoryVideo");
+        if (vv2 && vv2.paused) {
+          vv2.play().catch(function() {});
+        }
         return;
       }
       danceTimer += dt;
@@ -843,6 +858,10 @@
     if (state === STATE.VICTORY) {
       var vidOverlay = document.getElementById("victoryOverlay");
       if (vidOverlay && vidOverlay.style.display === "flex") {
+        var vv2 = document.getElementById("victoryVideo");
+        if (vv2 && vv2.paused) {
+          vv2.play().catch(function() {});
+        }
         return;
       }
       drawVictory();
