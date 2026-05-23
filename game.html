@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>孔妈快跑</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    #victoryOverlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+    #victoryOverlay video {
+      width: 90%;
+      max-width: 400px;
+      border-radius: 8px;
+      border: 2px solid #333;
+    }
+    #victoryOverlay .hint {
+      color: #888;
+      font-size: 14px;
+      margin-top: 16px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container" id="gameContainer">
+    <canvas id="gameCanvas"></canvas>
+    <div class="game-ui">
+      <div class="score-display">
+        <span class="consecutive">🔥 × <span id="consecutiveCount">0</span></span>
+        <span class="total-score">🏀 <span id="totalScore">0</span> 分</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 胜利视频覆盖层 -->
+  <div id="victoryOverlay">
+    <video id="victoryVideo" controls playsinline webkit-playsinline>
+      <source src="assets/559098c2cc8381e4c28c7e731877cbcb.mp4" type="video/mp4">
+    </video>
+    <p class="hint">视频结束后点击屏幕继续</p>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
