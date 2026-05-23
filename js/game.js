@@ -634,8 +634,6 @@
     if (state === STATE.VICTORY) {
       var vidOverlay = document.getElementById("victoryOverlay");
       if (vidOverlay && vidOverlay.style.display === "flex") {
-        vidOverlay.style.display = "none";
-        document.getElementById("victoryVideo").pause();
         return;
       }
       // 检查返回按钮
@@ -763,10 +761,18 @@
           var vid = document.getElementById("victoryVideo");
           if (overlay && vid) {
             overlay.style.display = "flex";
-            vid.muted = true; vid.currentTime = 0;
-            vid.play().catch(function() {});
+            vid.muted = true;
+            vid.currentTime = 0;
+            // 用户点击覆盖层才播放（需要用户手势）
+            overlay.onclick = function(e) {
+              if (vid.paused) {
+                vid.play().catch(function() {});
+              } else {
+                overlay.style.display = "none";
+                vid.pause();
+              }
+            };
             vid.onended = function() { overlay.style.display = "none"; };
-            overlay.onclick = function(e) { if (e.target === overlay) { overlay.style.display = "none"; vid.pause(); } };
           }
           danceTimer = 0;
         } else if (resultType === 'fail') {
@@ -782,8 +788,6 @@
     if (state === STATE.VICTORY) {
       var vidOverlay = document.getElementById("victoryOverlay");
       if (vidOverlay && vidOverlay.style.display === "flex") {
-        vidOverlay.style.display = "none";
-        document.getElementById("victoryVideo").pause();
         return;
       }
       danceTimer += dt;
@@ -839,8 +843,6 @@
     if (state === STATE.VICTORY) {
       var vidOverlay = document.getElementById("victoryOverlay");
       if (vidOverlay && vidOverlay.style.display === "flex") {
-        vidOverlay.style.display = "none";
-        document.getElementById("victoryVideo").pause();
         return;
       }
       drawVictory();
