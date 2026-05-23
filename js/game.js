@@ -9,7 +9,7 @@
   var totalScoreEl = document.getElementById('totalScore');
 
   // ========== 配置 ==========
-  var TARGET_CONSECUTIVE = 4;
+  var TARGET_CONSECUTIVE = 2;
   var RUN_SPEED = 280;
   var SWEEP_SPEED_BASE = 0.8;
   var SWEEP_SPEED_INC = 0.2;
@@ -535,7 +535,7 @@
     ctx.fillStyle = '#00CC66';
     ctx.font = 'bold 32px -apple-system, "PingFang SC", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('🎉 恭喜！4 次完美接棒！', cx, H * 0.25);
+    ctx.fillText('🎉 你过关了小糖豆！', cx, H * 0.25);
 
     // 熊猫跳舞
     ctx.save();
@@ -763,7 +763,7 @@
           var vid = document.getElementById("victoryVideo");
           if (overlay && vid) {
             overlay.style.display = "flex";
-            vid.currentTime = 0;
+            vid.muted = true; vid.currentTime = 0;
             vid.play().catch(function() {});
             vid.onended = function() { overlay.style.display = "none"; };
             overlay.onclick = function(e) { if (e.target === overlay) { overlay.style.display = "none"; vid.pause(); } };
